@@ -62,6 +62,44 @@
             color: #6c757d;
             margin: 0;
         }
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.25em;
+            margin: 28px 0 14px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+        .deploy-card {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin-bottom: 15px;
+        }
+        .deploy-card p {
+            margin: 0 0 10px;
+            font-size: 0.9em;
+            color: #495057;
+            line-height: 1.5;
+        }
+        .code-block {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82em;
+            overflow-x: auto;
+            white-space: nowrap;
+            margin: 0 0 10px;
+        }
+        .file-meta {
+            font-size: 0.8em;
+            color: #6c757d;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            word-break: break-all;
+            margin-top: 6px;
+        }
     </style>
 </head>
 <body>
@@ -87,6 +125,35 @@
                 </a>
             </li>
             <!-- 未来可以在这里添加更多工具链接 -->
+        </ul>
+
+        <h2 class="section-title">VPS Status 部署与下载</h2>
+        <div class="deploy-card">
+            <div class="tool-title">节点一键安装 / 升级（Debian 12 / Ubuntu 22.04+ amd64）</div>
+            <p>先在中心端（<code>https://status.dongshan.tech</code>）→「接入设置」生成一次性注册码，然后在目标 VPS 上以 root 执行（重复执行可平滑升级并保留 <code>/etc/vps-status/agent.json</code>）：</p>
+            <div class="code-block">sudo sh -c "$(curl -fsSL 'https://pac.disbaidu.com/vps-install.sh')"</div>
+        </div>
+        <ul class="tools-list">
+            <li class="tool-item">
+                <a href="vps-install.sh" class="tool-link">
+                    <div class="tool-title">vps-install.sh（节点一键安装脚本）</div>
+                    <p class="tool-description">自动安装 vnstat、下载并校验 Agent 二进制、完成注册并配置 systemd 服务</p>
+                </a>
+            </li>
+            <li class="tool-item">
+                <a href="vps-agent-amd64" class="tool-link">
+                    <div class="tool-title">vps-agent-amd64（Linux amd64 节点 Agent）</div>
+                    <p class="tool-description">原 vps-status-agent-linux-amd64，手动部署请安装至 /usr/local/bin/vps-status-agent</p>
+                    <div class="file-meta">SHA256: 29116285ad2f9eb50878bb6ab26f3ff87c1d64fa4de856f254849fa4a5b375bc</div>
+                </a>
+            </li>
+            <li class="tool-item">
+                <a href="vps-server-amd64" class="tool-link">
+                    <div class="tool-title">vps-server-amd64（Linux amd64 中心端 Server）</div>
+                    <p class="tool-description">原 vps-status-server-linux-amd64，中心端 API 与仪表盘服务端二进制</p>
+                    <div class="file-meta">SHA256: ead1ebb8cee3cdb9fb7d4c4022113a552f771254bdacf6d4921f7c060b25ac37</div>
+                </a>
+            </li>
         </ul>
     </div>
 </body>
