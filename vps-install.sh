@@ -3,11 +3,13 @@ set -eu
 
 if [ "$(id -u)" -ne 0 ]; then echo "Run as root" >&2; exit 1; fi
 
-server_url="https://status.dongshan.tech"
+default_server_url="https://status.dongshan.tech"
+server_url="${VPS_STATUS_SERVER:-$default_server_url}"
+server_url="${server_url%/}"
 case "$(uname -m)" in
   x86_64|amd64)
     agent_url="https://pac.disbaidu.com/vps-agent-amd64"
-    agent_sha256="29116285ad2f9eb50878bb6ab26f3ff87c1d64fa4de856f254849fa4a5b375bc"
+    agent_sha256="63ee5e4a21c054cf05d3266ec80ea9c5f06d652df5da1da2697ac6a9e83a807a"
     ;;
   *)
     echo "Unsupported architecture: $(uname -m). The published installer currently supports amd64 only." >&2
@@ -17,6 +19,13 @@ esac
 
 enroll_code=""
 if [ ! -s /etc/vps-status/agent.json ]; then
+  if [ -z "${VPS_STATUS_SERVER:-}" ]; then
+    printf "请输入中心端地址 [默认 %s]: " "$server_url" >&2
+    IFS= read -r input_server
+    if [ -n "$input_server" ]; then
+      server_url="${input_server%/}"
+    fi
+  fi
   printf "请输入一次性注册码: " >&2
   IFS= read -r enroll_code
   if [ -z "$enroll_code" ]; then echo "注册码不能为空" >&2; exit 1; fi
@@ -46,6 +55,7 @@ sed -e 's/^  //' > /etc/systemd/system/vps-status-agent.service <<'UNIT'
 
   [Service]
   Type=simple
+  EnvironmentFile=-/etc/vps-status/agent.env
   ExecStart=/usr/local/bin/vps-status-agent --config /etc/vps-status/agent.json
   Restart=on-failure
   RestartSec=10

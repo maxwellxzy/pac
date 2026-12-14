@@ -130,8 +130,10 @@
         <h2 class="section-title">VPS Status 部署与下载</h2>
         <div class="deploy-card">
             <div class="tool-title">节点一键安装 / 升级（Debian 12 / Ubuntu 22.04+ amd64）</div>
-            <p>先在中心端（<code>https://status.dongshan.tech</code>）→「接入设置」生成一次性注册码，然后在目标 VPS 上以 root 执行（重复执行可平滑升级并保留 <code>/etc/vps-status/agent.json</code>）：</p>
+            <p>先在中心端（默认 <code>https://status.dongshan.tech</code>）→「接入设置」生成一次性注册码，然后在目标 VPS 上以 root 执行（重复执行可平滑升级并保留 <code>/etc/vps-status/agent.json</code>）：</p>
             <div class="code-block">sudo sh -c "$(curl -fsSL 'https://pac.disbaidu.com/vps-install.sh')"</div>
+            <p>如需指定其他中心端地址，可通过 <code>VPS_STATUS_SERVER</code> 环境变量覆盖（运行后也可在 <code>/etc/vps-status/agent.env</code> 中配置 <code>VPS_STATUS_SERVER=https://...</code>）：</p>
+            <div class="code-block">sudo VPS_STATUS_SERVER='https://monitor.example.com' sh -c "$(curl -fsSL 'https://pac.disbaidu.com/vps-install.sh')"</div>
         </div>
         <ul class="tools-list">
             <li class="tool-item">
@@ -144,7 +146,7 @@
                 <a href="vps-agent-amd64" class="tool-link">
                     <div class="tool-title">vps-agent-amd64（Linux amd64 节点 Agent）</div>
                     <p class="tool-description">原 vps-status-agent-linux-amd64，手动部署请安装至 /usr/local/bin/vps-status-agent</p>
-                    <div class="file-meta">SHA256: 29116285ad2f9eb50878bb6ab26f3ff87c1d64fa4de856f254849fa4a5b375bc</div>
+                    <div class="file-meta">SHA256: 63ee5e4a21c054cf05d3266ec80ea9c5f06d652df5da1da2697ac6a9e83a807a</div>
                 </a>
             </li>
             <li class="tool-item">
